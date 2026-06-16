@@ -1,0 +1,64 @@
+.drone {
+  display: inline-block;
+  overflow: visible;
+}
+
+.float {
+  animation: float 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* обводки “премиум золото” */
+.rim {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arm {
+  stroke: var(--color-gold);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+/* тень на земле */
+.shadow {
+  fill: rgba(0, 0, 0, 0.22);
+  filter: blur(1px);
+  animation: shadow 2.8s ease-in-out infinite;
+}
+
+.spin {
+  animation-name: spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.idle .spin { animation-duration: 1s; }
+.active .spin { animation-duration: 0.62s; }
+
+/* правый чуть быстрее */
+.idle .spinR { animation-duration: 0.9s; }
+.active .spinR { animation-duration: 0.56s; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  50% { transform: scale(0.9); opacity: 0.16; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .shadow, .spin { animation: none !important; }
+}

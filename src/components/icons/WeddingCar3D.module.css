@@ -1,0 +1,120 @@
+.car {
+  display: inline-block;
+  overflow: visible;
+
+  --outer: var(--color-gold-soft);
+}
+
+.motion {
+  transform-origin: 112px 104px;
+  will-change: transform;
+}
+
+.active .motion {
+  animation: float 3.4s ease-in-out infinite;
+}
+.idle .motion {
+  animation: idleFloat 4.6s ease-in-out infinite;
+}
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.16);
+  filter: blur(1px);
+  transform-origin: 112px 138px;
+  will-change: transform, opacity;
+}
+.active .shadow { animation: shadow 3.4s ease-in-out infinite; }
+.idle .shadow { animation: shadowIdle 4.6s ease-in-out infinite; }
+
+/* золотые линии */
+.rimGold {
+  fill: none;
+  stroke: url(#gold);
+  stroke-width: 2.0;
+  stroke-linejoin: round;
+  opacity: 0.82;
+}
+
+.rimGoldThin {
+  fill: none;
+  stroke: url(#gold);
+  stroke-width: 1.2;
+  opacity: 0.75;
+}
+
+.windowRim {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.1;
+}
+
+/* декор */
+.heart {
+  fill: var(--color-gold-soft);
+}
+.ribbon {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+/* колёса */
+.wheel {
+  will-change: transform;
+}
+.spokes {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.active .wheel {
+  animation: wheelSpin 1.6s linear infinite;
+}
+/* чуть разная скорость, чтобы выглядело живее */
+.active .wheelR { animation-duration: 1.45s; }
+
+.idle .wheel { animation: none; }
+
+/* hover: чуть больше 3D tilt */
+.car:hover .motion {
+  transform: rotateX(14deg) rotateZ(-3deg) scale(1.02);
+}
+
+/* Animations */
+@keyframes wheelSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: rotateX(10deg) rotateZ(-2deg) translateY(0px) scale(1); }
+  50% { transform: rotateX(14deg) rotateZ(-3deg) translateY(-6px) scale(1.02); }
+}
+
+@keyframes idleFloat {
+  0%, 100% { transform: rotateX(8deg) rotateZ(-1.5deg) translateY(0px) scale(1); }
+  50% { transform: rotateX(10deg) rotateZ(-2deg) translateY(-3px) scale(1.01); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scale(1); opacity: 0.16; }
+  50% { transform: scale(0.90); opacity: 0.11; }
+}
+
+@keyframes shadowIdle {
+  0%, 100% { transform: scale(1); opacity: 0.14; }
+  50% { transform: scale(0.95); opacity: 0.11; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .motion,
+  .idle .motion,
+  .active .shadow,
+  .idle .shadow,
+  .active .wheel {
+    animation: none !important;
+  }
+}

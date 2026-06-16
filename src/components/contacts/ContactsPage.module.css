@@ -1,0 +1,269 @@
+﻿.section {
+  padding: 72px 0 88px;
+  background: var(--color-bg);
+  font-family: var(--font-montserrat), Arial, sans-serif;
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.title {
+  font-size: clamp(28px, 3vw, 40px);
+  font-family: var(--font-montserrat), Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 70px 0;
+  color: var(--color-text);
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: min(180px, 60%);
+  height: 2px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 193, 78, 0),
+    var(--color-gold),
+    var(--color-gold-hover),
+    rgba(242, 193, 78, 0)
+  );
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.12vw, 1.16rem);
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mapCard {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  min-height: 360px;
+}
+
+.mapWidget {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+.mapAttribution,
+.mapAttributionSecondary {
+  position: absolute;
+  left: 0;
+  padding: 2px 6px;
+  color: #eee;
+  font-size: 12px;
+  text-decoration: none;
+  background: rgba(11, 11, 13, 0.65);
+  z-index: 2;
+}
+
+.mapAttribution {
+  top: 0;
+  border-bottom-right-radius: 8px;
+}
+
+.mapAttributionSecondary {
+  top: 14px;
+  border-bottom-right-radius: 8px;
+}
+
+.mapFrame {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  filter: grayscale(1) contrast(1.05) brightness(0.9);
+  display: block;
+}
+
+.mapOverlay {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: rgba(11, 11, 13, 0.7);
+  color: var(--color-text);
+  backdrop-filter: blur(10px);
+  z-index: 3;
+}
+
+.mapLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.mapValue {
+  font-size: clamp(0.98rem, 1vw, 1.06rem);
+  font-weight: 600;
+}
+
+.infoCard {
+  border-radius: 22px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.contactList {
+  display: grid;
+  gap: 12px;
+}
+
+.contactItem {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-section);
+}
+
+.contactLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.contactValue {
+  font-size: clamp(1rem, 1.02vw, 1.08rem);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.contactValue:hover {
+  color: var(--color-gold);
+}
+
+.socialGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.socialButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: rgba(20, 20, 23, 0.85);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.socialButton:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-gold);
+  background: linear-gradient(
+    120deg,
+    rgba(242, 193, 78, 0.12),
+    rgba(20, 20, 23, 0.9)
+  );
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.socialIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 193, 78, 0.12);
+  border: 1px solid rgba(242, 193, 78, 0.25);
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.socialIcon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.socialText {
+  display: grid;
+  gap: 2px;
+}
+
+.socialLabel {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.socialHint {
+  font-size: clamp(0.96rem, 0.95vw, 1.02rem);
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mapCard {
+    min-height: 300px;
+  }
+
+  .mapFrame {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    padding: 56px 0 72px;
+  }
+
+  .mapOverlay {
+    left: 12px;
+    right: 12px;
+  }
+
+  .socialButton {
+    padding: 12px;
+  }
+}

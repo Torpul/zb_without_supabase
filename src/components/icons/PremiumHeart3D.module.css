@@ -1,0 +1,117 @@
+.heart {
+  display: inline-block;
+  overflow: visible;
+}
+
+/* 3D tilt + pulse */
+.motion {
+  transform-origin: 70px 72px;
+  will-change: transform;
+}
+
+/* Пульс + лёгкий наклон (3D ощущение) */
+.active .motion {
+  animation: pulseTilt 1.25s ease-in-out infinite;
+}
+.idle .motion {
+  animation: idleFloat 2.8s ease-in-out infinite;
+}
+
+/* Тень “дышит” вместе с сердцем */
+.shadow {
+  fill: rgba(0, 0, 0, 0.22);
+  filter: blur(1px);
+  transform-origin: 70px 116px;
+  will-change: transform, opacity;
+}
+.active .shadow {
+  animation: shadowPulse 1.25s ease-in-out infinite;
+}
+.idle .shadow {
+  animation: shadowIdle 2.8s ease-in-out infinite;
+}
+
+/* Обводка для премиума */
+.rim {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* Внешнее свечение */
+.outerGlow {
+  fill: var(--color-gold-soft);
+  opacity: 0.0;
+}
+.active .outerGlow {
+  opacity: 0.18;
+  animation: glowPulse 1.25s ease-in-out infinite;
+}
+
+/* Искра */
+.spark {
+  fill: var(--color-text);
+  opacity: 0.0;
+}
+.active .spark {
+  opacity: 1;
+  animation: spark 1.25s ease-in-out infinite;
+}
+
+/* Чуть “дороже” на hover */
+.heart:hover .motion {
+  transform: rotateX(18deg) rotateZ(-6deg) scale(1.03);
+}
+
+/* Animations */
+@keyframes pulseTilt {
+  0%, 100% {
+    transform: rotateX(14deg) rotateZ(-4deg) scale(1);
+  }
+  45% {
+    transform: rotateX(18deg) rotateZ(-6deg) scale(1.08);
+  }
+  70% {
+    transform: rotateX(12deg) rotateZ(-3deg) scale(1.02);
+  }
+}
+
+@keyframes idleFloat {
+  0%, 100% { transform: rotateX(12deg) rotateZ(-3deg) translateY(0px) scale(1); }
+  50% { transform: rotateX(14deg) rotateZ(-4deg) translateY(-4px) scale(1.02); }
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  45% { transform: scale(0.86); opacity: 0.14; }
+}
+
+@keyframes shadowIdle {
+  0%, 100% { transform: scale(1); opacity: 0.18; }
+  50% { transform: scale(0.92); opacity: 0.14; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.16; }
+  45% { opacity: 0.30; }
+}
+
+@keyframes spark {
+  0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.35; }
+  45% { transform: translate(-1px, -2px) scale(1.15); opacity: 0.95; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .active .motion,
+  .idle .motion,
+  .active .shadow,
+  .idle .shadow,
+  .active .outerGlow,
+  .active .spark {
+    animation: none !important;
+  }
+  .outerGlow { opacity: 0.14; }
+  .spark { opacity: 0.5; }
+}

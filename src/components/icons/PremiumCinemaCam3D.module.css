@@ -1,0 +1,149 @@
+.cam {
+  display: inline-block;
+  overflow: visible;
+
+  --gold: var(--color-gold);
+  --goldSoft: var(--color-gold-soft);
+  --outer: var(--color-gold-soft);
+}
+
+.motion {
+  transform-origin: 80px 86px;
+  will-change: transform;
+}
+
+/* “премиум” движение */
+.active .motion {
+  animation: camFloat 3.1s ease-in-out infinite;
+}
+.idle .motion {
+  animation: camIdle 4.2s ease-in-out infinite;
+}
+
+/* тень */
+.shadow {
+  fill: rgba(0, 0, 0, 0.22);
+  filter: blur(1px);
+  transform-origin: 80px 128px;
+  will-change: transform, opacity;
+}
+.active .shadow {
+  animation: shadow 3.1s ease-in-out infinite;
+}
+.idle .shadow {
+  animation: shadowIdle 4.2s ease-in-out infinite;
+}
+
+/* обводки */
+.rim {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.rimSoft {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.2;
+}
+
+/* линза кант */
+.lensRim {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.1;
+}
+
+/* лёгкий “живой” микродвиж линзы */
+.active .lensGroup {
+  transform-origin: 104px 86px;
+  animation: lensBreath 3.1s ease-in-out infinite;
+}
+
+/* REC */
+.recDot {
+  fill: var(--color-gold);
+  opacity: 0.0;
+}
+.recText {
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.active .recDot {
+  opacity: 1;
+  animation: recBlink 1.1s ease-in-out infinite;
+}
+.active .recText {
+  opacity: 1;
+}
+
+/* внешний мягкий glow */
+.outerGlow {
+  fill: var(--outer);
+  opacity: 0.0;
+}
+.active .outerGlow {
+  opacity: 0.18;
+  animation: glow 3.1s ease-in-out infinite;
+}
+
+/* Hover: чуть больше “3D tilt” */
+.cam:hover .motion {
+  transform: rotateX(16deg) rotateZ(-5deg) scale(1.02);
+}
+
+/* Animations */
+@keyframes camFloat {
+  0%, 100% { transform: rotateX(12deg) rotateZ(-3deg) translateY(0px) scale(1); }
+  50% { transform: rotateX(16deg) rotateZ(-5deg) translateY(-5px) scale(1.02); }
+}
+
+@keyframes camIdle {
+  0%, 100% { transform: rotateX(10deg) rotateZ(-2deg) translateY(0px) scale(1); }
+  50% { transform: rotateX(12deg) rotateZ(-3deg) translateY(-3px) scale(1.01); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scale(1); opacity: 0.20; }
+  50% { transform: scale(0.90); opacity: 0.14; }
+}
+
+@keyframes shadowIdle {
+  0%, 100% { transform: scale(1); opacity: 0.18; }
+  50% { transform: scale(0.94); opacity: 0.14; }
+}
+
+@keyframes lensBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.24; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .active .motion,
+  .idle .motion,
+  .active .shadow,
+  .idle .shadow,
+  .active .lensGroup,
+  .active .recDot,
+  .active .outerGlow {
+    animation: none !important;
+  }
+  .recDot { opacity: 0.8; }
+  .outerGlow { opacity: 0.14; }
+}
